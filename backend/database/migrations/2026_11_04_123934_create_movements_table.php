@@ -11,7 +11,7 @@ return new class extends Migration {
     public function up(): void {
         Schema::create('movements', function (Blueprint $table) {
             $table->id();
-            $table->enum('type', ['in', 'out']);
+            $table->enum('type', ['entry', 'exit']);
             $table->string('reason', 100);
             $table->unsignedInteger('quantity');
             $table->timestamps();
