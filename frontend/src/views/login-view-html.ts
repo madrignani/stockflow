@@ -33,7 +33,9 @@ export class LoginViewHtml implements LoginView {
         const p = document.getElementById("messageModalText") as HTMLParagraphElement;
         const okButton = document.getElementById("messageModalOk") as HTMLButtonElement;
         p.textContent = text;
-        okButton.addEventListener( "click", () => dialog.close() );
+        okButton.addEventListener( "click", () => {
+            dialog.close();
+        } );
         dialog.showModal();
     }
 

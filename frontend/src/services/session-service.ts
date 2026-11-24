@@ -4,6 +4,7 @@ import { normalizeMessages } from '../helpers/normalize-messages.ts';
 
 
 export class SessionService {
+
     async isAuthenticated(): Promise<void> {
         const response = await fetch( `${API_URL}/me`, {
             method: 'GET',
@@ -14,4 +15,5 @@ export class SessionService {
             throw new ServiceError( normalizeMessages(responseData.message) );
         }
     }
+    
 }
