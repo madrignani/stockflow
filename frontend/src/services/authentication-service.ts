@@ -13,6 +13,7 @@ export class AuthenticationService {
             method: 'POST',
             credentials: 'include',
             headers: { 
+                'Accept': 'application/json',
                 'Content-Type': 'application/json',
                 'X-XSRF-TOKEN': csrfToken
             },
@@ -30,7 +31,8 @@ export class AuthenticationService {
         const response = await fetch( `${API_URL}/logout`, {
             method: 'POST',
             credentials: 'include',
-            headers: { 
+            headers: {
+                'Accept': 'application/json',
                 'X-XSRF-TOKEN': csrfToken
             }
         } );

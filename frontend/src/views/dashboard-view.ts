@@ -1,6 +1,6 @@
 export interface DashboardView {
 
     showMessage(messages: string[]): void;
-    redirectToLogin(): void;
+    redirectToLogin(messages: string[]): void;
       
 }

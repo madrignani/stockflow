@@ -22,24 +22,22 @@ class AuthenticationController extends Controller {
         if( !($user) || !(Hash::check($password, $user->password)) ) {
             return response()->json(['message' => 'Credenciais inválidas.'], 401);
         }
-        Auth::login($user);
+        Auth::guard('web')->login($user);
         $request->session()->regenerate();
-        return response()->json([
-            'message' => 'Login realizado com sucesso.',
+        return response()->json( [
             'user' => [
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
                 'role' => $user->role->value,
             ]
-        ]);
+        ] );
     }
 
     public function logout(Request $request) {
-        Auth::logout();
+        Auth::guard('web')->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return response()->json(['message' => 'Logout realizado com sucesso.']);
     }
 
 }

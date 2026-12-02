@@ -21,10 +21,22 @@ export class LoginViewHtml implements LoginView {
             const password = this.passwordInput.value;
             this.controller.login(email, password);
         } );
+        this.showMessagesFromUrl();
     }
 
     redirectToIndex(): void {
         window.location.href = './index.html';
+    }
+
+    private showMessagesFromUrl(): void {
+        const params = new URLSearchParams(window.location.search);
+        const messages = params.getAll('message');
+        if (messages.length > 0) {
+            this.showMessage(messages);
+            const url = new URL(window.location.href);
+            url.searchParams.delete('message');
+            window.history.replaceState(null, '', url);
+        }
     }
 
     showMessage( messages: string[] ): void {

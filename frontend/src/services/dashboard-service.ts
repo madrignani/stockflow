@@ -1,9 +1,15 @@
+import { SessionService } from "./session-service";
 import { AuthenticationService } from "./authentication-service";
 
 
 export class DashboardService {
 
+    private sessionService = new SessionService();
     private authenticationService = new AuthenticationService();
+
+    async isAuthenticated(): Promise<void> {
+        await this.sessionService.isAuthenticated();
+    }
 
     async logout(): Promise<void> {
         await this.authenticationService.logout();

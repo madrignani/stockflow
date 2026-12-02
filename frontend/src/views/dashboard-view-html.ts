@@ -11,6 +11,7 @@ export class DashboardViewHtml implements DashboardView {
     }
 
     initialize() {
+        this.controller.initializeSession();
         this.beginLogout();
     }
 
@@ -33,8 +34,12 @@ export class DashboardViewHtml implements DashboardView {
         dialog.showModal();
     }
 
-    redirectToLogin(): void {
-        window.location.href = "login.html";
+    redirectToLogin(messages: string[]): void {
+        const url = new URL('./login.html', window.location.href);
+        messages.forEach( message => {
+            url.searchParams.append('message', message);
+        } );
+        window.location.replace(url.toString());
     }
 
 }
