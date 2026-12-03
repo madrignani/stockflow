@@ -28,17 +28,6 @@ export class LoginViewHtml implements LoginView {
         window.location.href = './index.html';
     }
 
-    private showMessagesFromUrl(): void {
-        const params = new URLSearchParams(window.location.search);
-        const messages = params.getAll('message');
-        if (messages.length > 0) {
-            this.showMessage(messages);
-            const url = new URL(window.location.href);
-            url.searchParams.delete('message');
-            window.history.replaceState(null, '', url);
-        }
-    }
-
     showMessage( messages: string[] ): void {
         const text = messages.join("\n");
         const dialog = document.getElementById("messageModal") as HTMLDialogElement;
@@ -49,6 +38,17 @@ export class LoginViewHtml implements LoginView {
             dialog.close();
         } );
         dialog.showModal();
+    }
+
+    private showMessagesFromUrl(): void {
+        const params = new URLSearchParams(window.location.search);
+        const message = params.get('message');
+        if (message) {
+            this.showMessage([message]);
+            const url = new URL(window.location.href);
+            url.searchParams.delete('message');
+            window.history.replaceState(null, '', url);
+        }
     }
 
 }

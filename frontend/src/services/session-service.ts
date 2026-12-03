@@ -15,7 +15,7 @@ export class SessionService {
             }
         } );
         if (response.status === 401) {
-            throw new UnauthenticatedError('Usuário não autenticado.');
+            throw new UnauthenticatedError();
         }
         if (!response.ok) {
             const responseData = await response.json();

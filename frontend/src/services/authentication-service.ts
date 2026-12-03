@@ -1,4 +1,5 @@
 import { API_URL } from '../config/api-route.ts';
+import { UnauthenticatedError } from '../infra/unautheticated-error.ts';
 import { ServiceError } from '../infra/service-error.ts';
 import { normalizeMessages } from '../helpers/normalize-messages.ts';
 import { initializeCsrfProtection, getCsrfToken } from '../infra/csrf.ts';
@@ -36,6 +37,9 @@ export class AuthenticationService {
                 'X-XSRF-TOKEN': csrfToken
             }
         } );
+        if (response.status === 401) {
+            throw new UnauthenticatedError();
+        }
         if (!response.ok) {
             const responseData = await response.json();
             throw new ServiceError( normalizeMessages(responseData.message) );

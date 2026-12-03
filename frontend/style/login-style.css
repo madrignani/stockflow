@@ -14,3 +14,7 @@ body {
     line-height: 1.6;
     font-weight: 400;
 }
+
+button {
+    font-family: 'Open Sans Variable', sans-serif;
+}

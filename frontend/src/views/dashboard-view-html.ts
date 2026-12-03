@@ -10,19 +10,15 @@ export class DashboardViewHtml implements DashboardView {
         this.controller = new DashboardController(this);
     }
 
-    initialize() {
+    initialize(): void {
         this.controller.initializeSession();
-        this.beginLogout();
     }
 
-    private beginLogout(): void {
-        const button = document.getElementById("logoutButton") as HTMLButtonElement;
-        button.addEventListener( "click", () => {
-            this.controller.logout();
-        } );
+    showPage(): void {
+        document.body.style.visibility = "visible";
     }
 
-    showMessage( messages: string[] ): void {
+    showMessage(messages: string[]): void {
         const text = messages.join("\n");
         const dialog = document.getElementById("messageModal") as HTMLDialogElement;
         const p = document.getElementById("messageModalText") as HTMLParagraphElement;
@@ -34,12 +30,25 @@ export class DashboardViewHtml implements DashboardView {
         dialog.showModal();
     }
 
-    redirectToLogin(messages: string[]): void {
-        const url = new URL('./login.html', window.location.href);
-        messages.forEach( message => {
-            url.searchParams.append('message', message);
+    beginLogout(): void {
+        const button = document.getElementById("logoutButton") as HTMLButtonElement;
+        button.addEventListener( "click", () => {
+            this.controller.logout();
         } );
-        window.location.replace(url.toString());
+    }
+
+    redirectToLogin(message: string): void {
+        if(message != '') {
+            const url = new URL('./login.html', window.location.href);
+            url.searchParams.append('message', message);
+            window.location.replace(url.toString());
+        } else {
+            window.location.href = "./login.html";
+        }
+    }
+
+    redirectToError(): void {
+        window.location.href = "./error.html";
     }
 
 }
