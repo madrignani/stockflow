@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="./src/entries/create-product.ts" type="module" defer></script>
+        <link rel="icon" type= "image/x-icon" href="./style/img/icon.ico">
+        <link rel="stylesheet" href="./style/create-product-style.css">
+        <title>StockFlow - Cadastro de Produto</title>  
+    </head>
+    <body>
+        <main>
+            <h1>CADASTRAR PRODUTO</h1>
+            <form>
+                <label for="categorySearch">Categoria: </label>
+                <input type="search" id="categorySearch" placeholder="Digite o nome da categoria" required>
+                <button type="button" id="categorySearchButton">BUSCAR</button>
+                <div id="CategoryDetails"></div>
+                <label for="name">Nome: </label>
+                <input type="text" id="name" required>
+                <label for="description">Descrição: </label>
+                <input type="text" id="description" required>
+                <label for="stock">Estoque: </label>
+                <input type="number" id="stock" required>
+                <label for="minimumStock">Estoque mínimo: </label>
+                <input type="number" id="minimumStock" required>
+                <label for="sku">Localização no estoque (SKU): </label>
+                <input type="text" id="sku" required>
+                <button id="submitButton" type="submit">CADASTRAR</button>
+            </form>
+        </main>
+    </body>
+</html>
