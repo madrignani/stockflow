@@ -24,4 +24,4 @@ docs/assignment.docx
 docs/notes.txt
 
 # First admin insertion
-database/admin-user-data.sql
+backend/database/admin-user-data.sql
