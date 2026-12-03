@@ -21,6 +21,3 @@ class SessionController extends Controller {
     }
 
 }
-
-
-?>
