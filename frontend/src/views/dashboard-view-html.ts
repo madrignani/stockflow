@@ -18,6 +18,20 @@ export class DashboardViewHtml implements DashboardView {
         document.body.style.visibility = "visible";
     }
 
+    showUserData(data: any): void {
+        const userDataField = document.getElementById("dropdownContentUser") as HTMLDivElement;
+        const name = document.createElement("p");
+        name.textContent = data.name;
+        const role = document.createElement("p");
+        if(data.role === "admin") {
+            role.textContent = "Administrador";
+        } else if(data.role === "employee") {
+            role.textContent = "Funcionário";
+        }
+        userDataField.appendChild(name);
+        userDataField.appendChild(role);
+    }
+
     showMessage(messages: string[]): void {
         const text = messages.join("\n");
         const dialog = document.getElementById("messageModal") as HTMLDialogElement;

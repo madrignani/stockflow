@@ -15,5 +15,9 @@ export class CreateProductService {
     async logout(): Promise<void> {
         await this.authenticationService.logout();
     }
+
+    async getUserData(): Promise<any> {
+        return await this.sessionService.getUserData();
+    }
     
 }

@@ -22,5 +22,20 @@ export class SessionService {
             throw new ServiceError( normalizeMessages(responseData.message) );
         }
     }
+
+    async getUserData(): Promise<any> {
+        const response = await fetch ( `${API_URL}/me`, {
+            method: 'GET',
+            credentials: 'include',
+            headers: {
+                'Accept': 'application/json'
+            }
+        } );
+        if (!response.ok) {
+            const responseData = await response.json();
+            throw new ServiceError( normalizeMessages(responseData.message) );
+        }
+        return await response.json();
+    }
     
 }

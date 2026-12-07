@@ -16,11 +16,11 @@ export class AuthenticationController {
         try {
             await this.service.authenticate(login, senha);
             this.view.redirectToIndex();
-        } catch (error: any) {
+        } catch (error: unknown) {
             if (error instanceof ServiceError) {
                 this.view.showMessage( error.getProblems() );
             } else {
-                this.view.showMessage( [`Não foi possível completar o login: ${error.message}`] ); 
+                this.view.showMessage( [`Não foi possível completar o login.`] ); 
             }
         }
     }
