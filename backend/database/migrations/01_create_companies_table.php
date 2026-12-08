@@ -9,16 +9,16 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     
     public function up(): void {
-        Schema::create('categories', function (Blueprint $table) {
+        Schema::create( 'companies', function(Blueprint $table) {
             $table->id();
-            $table->string('name', 70)->unique();
-            $table->text('description')->nullable();
+            $table->char('cnpj', 14)->nullable()->unique();
+            $table->string('name', 70);
             $table->timestamps();
-        });
+        } );
     }
 
     public function down(): void {
-        Schema::dropIfExists('categories');
+        Schema::dropIfExists('companies');
     }
 
 };

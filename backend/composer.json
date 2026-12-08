@@ -1,13 +1,20 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "stockflow/backend",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "StockFlow API",
+    "license": "MIT",
+    "version": "0.1.0",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "homepage": "https://github.com/madrignani/stockflow/tree/main/backend",
+    "author": "Giovanni de Oliveira Madrignani",
     "keywords": [
+        "php",
+        "api",
         "laravel",
         "framework"
     ],
-    "license": "MIT",
     "require": {
         "php": "^8.3",
         "laravel/framework": "^13.17",
@@ -50,6 +57,9 @@
             "Composer\\Config::disableProcessTimeout",
             "@php artisan dev"
         ],
+        "dump": [ 
+            "composer dump-autoload"
+        ],
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",
             "@php artisan test"
@@ -75,6 +85,12 @@
         ],
         "serve": [
             "@php artisan serve"
+        ], 
+        "migrate": [
+            "@php artisan migrate"
+        ],
+        "seed": [
+            "@php artisan db:seed"
         ]
     },
     "extra": {
@@ -90,7 +106,5 @@
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
         }
-    },
-    "minimum-stability": "stable",
-    "prefer-stable": true
+    }   
 }

@@ -22,6 +22,10 @@ class Product extends Model {
         'category_id'
     ];
 
+    public function company(): BelongsTo {
+        return $this->belongsTo(Company::class);
+    }
+
     public function category(): BelongsTo {
         return $this->belongsTo(Category::class);
     }
