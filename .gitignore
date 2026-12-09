@@ -18,11 +18,3 @@ backend/public/hot
 backend/public/storage
 backend/storage/*.key
 backend/storage/pail
-
-# Documents and notes
-docs/assignment.docx
-docs/notes.txt
-docs/todo.txt
-
-# First admin insertion
-backend/database/admin-user-data.sql

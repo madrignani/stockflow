@@ -13,6 +13,7 @@ return new class extends Migration {
             $table->id();
             $table->char('cnpj', 14)->nullable()->unique();
             $table->string('name', 70);
+            $table->enum( 'status', ['active', 'inactive'] );
             $table->timestamps();
         } );
     }
