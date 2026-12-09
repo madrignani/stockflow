@@ -10,11 +10,5 @@ backend/.env
 
 # Laravel (Logs, Cache, Storage e Builds)
 backend/*.log
-backend/.phpunit.result.cache
-backend/.phpunit.cache
-backend/public/build
-backend/public/fonts-manifest.dev.json
-backend/public/hot
-backend/public/storage
-backend/storage/*.key
-backend/storage/pail
+backend/bootstrap/cache
+backend/storage
