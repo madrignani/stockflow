@@ -20,6 +20,8 @@ export class DashboardViewHtml implements DashboardView {
 
     showUserData(data: any): void {
         const userDataField = document.getElementById("dropdownContentUser") as HTMLDivElement;
+        const companyName = document.createElement("p");
+        companyName.textContent = data.company;
         const name = document.createElement("p");
         name.textContent = data.name;
         const role = document.createElement("p");
@@ -28,6 +30,7 @@ export class DashboardViewHtml implements DashboardView {
         } else if(data.role === "employee") {
             role.textContent = "Funcionário";
         }
+        userDataField.appendChild(companyName);
         userDataField.appendChild(name);
         userDataField.appendChild(role);
     }
