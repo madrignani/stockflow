@@ -1,4 +1,4 @@
-\---stockflow
+\---ordinux
     |   .gitattributes
     |   .gitignore
     |   LICENSE
@@ -19,6 +19,7 @@
     |   |   
     |   +---app
     |   |   +---Enums
+    |   |   |       CompanyStatus.php
     |   |   |       MovementType.php
     |   |   |       UserRole.php
     |   |   |       
@@ -30,6 +31,7 @@
     |   |   |           
     |   |   +---Models
     |   |   |       Category.php
+    |   |   |       Company.php
     |   |   |       Movement.php
     |   |   |       Product.php
     |   |   |       User.php
@@ -42,7 +44,6 @@
     |   |   |   providers.php
     |   |   |   
     |   |   \---cache
-    |   |           .gitignore
     |   |           packages.php
     |   |           services.php
     |   |           
@@ -65,6 +66,7 @@
     |   |   |       UserFactory.php
     |   |   |       
     |   |   +---migrations
+    |   |   |       01_create_companies_table.php
     |   |   |       02_create_users_table.php
     |   |   |       03_create_categories_table.php
     |   |   |       04_create_products_table.php
@@ -85,12 +87,26 @@
     |   |       api.php
     |   |       web.php
     |   |       
+    |   +---storage
+    |   |   +---app
+    |   |   |   +---private
+    |   |   |   \---public
+    |   |   +---framework
+    |   |   |   +---cache
+    |   |   |   |   +---data
+    |   |   |   |   \---locks
+    |   |   |   +---sessions
+    |   |   |   \---testing
+    |   |   \---logs
+    |   |           laravel.log
+    |   |           
     |   +---tests
     |   |   |   Pest.php
     |   |   |   TestCase.php
     |   |   |   
     |   |   +---Feature
     |   |   \---Unit
+    |                       
     +---docs
     |       structure.txt
     |       
@@ -102,7 +118,7 @@
         |   package.json
         |   pnpm-lock.yaml
         |   tsconfig.json
-        |                    
+        |   
         +---src
         |   +---config
         |   |       api-route.ts
@@ -123,6 +139,7 @@
         |   +---infra
         |   |       csrf.ts
         |   |       service-error.ts
+        |   |       too-many-requests-error.ts
         |   |       unautheticated-error.ts
         |   |       
         |   +---services

@@ -4,11 +4,11 @@
 namespace App\Models;
 
 
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Enums\UserRole;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 
@@ -34,6 +34,10 @@ class User extends Authenticatable {
 
     public function movements(): HasMany {
         return $this->hasMany(Movement::class);
+    }
+
+    public function loginChallenges(): HasMany {
+        return $this->hasMany(LoginChallenge::class);
     }
 
     protected function casts(): array {
