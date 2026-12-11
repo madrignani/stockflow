@@ -1,13 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "ordinux/backend",
+    "name": "skipul/backend",
     "type": "project",
-    "description": "Ordinux API",
+    "description": "Skipul API",
     "license": "MIT",
     "version": "0.1.0",
     "minimum-stability": "stable",
     "prefer-stable": true,
-    "homepage": "https://github.com/madrignani/ordinux/tree/main/backend",
+    "homepage": "https://github.com/madrignani/skipul/tree/main/backend",
     "author": "Giovanni de Oliveira Madrignani",
     "keywords": [
         "php",

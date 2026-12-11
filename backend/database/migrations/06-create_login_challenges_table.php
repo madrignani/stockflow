@@ -13,8 +13,8 @@ return new class extends Migration {
             $table->id();
             $table->string('hash');
             $table->unsignedInteger('attempts');
-            $table->timestamp('expires_at');
-            $table->timestamp('resend_available_at');
+            $table->dateTime('expires_at');
+            $table->dateTime('resend_available_at');
             $table->unsignedInteger('resend_count');
             $table->timestamp('consumed_at')->nullable();
             $table->timestamp('locked_at')->nullable();
